@@ -1,0 +1,597 @@
+{
+  "name": "Collection Carousel",
+  "slug": "collection-carousel",
+  "version": 1,
+  "description": "Product cards float in a curved 3D carousel. The center card is large and sharp; cards rotating toward the sides shrink, dim and blur into depth. Auto-rotates slowly, drag to spin with momentum, click a side card to bring it to center.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "carousel",
+    "ecommerce",
+    "product",
+    "collection",
+    "catalog",
+    "shop",
+    "ring",
+    "showcase"
+  ],
+  "category": "Premium",
+  "featured": false,
+  "poster": "/images/heroes/collection-carousel.png",
+  "install": {
+    "package": "@crazygl/hero-collection-carousel"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsTransparency": false,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "The new collection.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Browse the lineup \u2014 drag to spin, tap a piece to bring it front and center.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Shop the edit</h2><p>Every piece, one slow turntable away.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Tap to focus</h2><p>Bring any product to the front of the ring.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>The new collection.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Products",
+        "fields": [
+          {
+            "id": "productCount",
+            "label": "Product count",
+            "type": "slider",
+            "default": 6,
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "description": "How many product cards sit on the ring. Below 4 the ring feels sparse; 5\u20137 reads as a full catalog."
+          },
+          {
+            "id": "product1Image",
+            "label": "Product 1 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature1.avif",
+            "description": "JPG / PNG / AVIF / WebP. Images are cover-fit, so any aspect works without stretching."
+          },
+          {
+            "id": "product1Title",
+            "label": "Product 1 title",
+            "type": "text",
+            "default": "Coastal Linen"
+          },
+          {
+            "id": "product1Price",
+            "label": "Product 1 price",
+            "type": "text",
+            "default": "$128"
+          },
+          {
+            "id": "onCard1Click",
+            "label": "Product 1 link / action",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when this card is clicked, or leave empty to do nothing. In code you can also pass a function."
+          },
+          {
+            "id": "product2Image",
+            "label": "Product 2 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature2.avif"
+          },
+          {
+            "id": "product2Title",
+            "label": "Product 2 title",
+            "type": "text",
+            "default": "Forest Wool"
+          },
+          {
+            "id": "product2Price",
+            "label": "Product 2 price",
+            "type": "text",
+            "default": "$164"
+          },
+          {
+            "id": "onCard2Click",
+            "label": "Product 2 link / action",
+            "type": "text",
+            "default": ""
+          },
+          {
+            "id": "product3Image",
+            "label": "Product 3 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature3.avif"
+          },
+          {
+            "id": "product3Title",
+            "label": "Product 3 title",
+            "type": "text",
+            "default": "Desert Cotton"
+          },
+          {
+            "id": "product3Price",
+            "label": "Product 3 price",
+            "type": "text",
+            "default": "$96"
+          },
+          {
+            "id": "onCard3Click",
+            "label": "Product 3 link / action",
+            "type": "text",
+            "default": ""
+          },
+          {
+            "id": "product4Image",
+            "label": "Product 4 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature4.avif",
+            "showWhen": {
+              "productCount": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product4Title",
+            "label": "Product 4 title",
+            "type": "text",
+            "default": "Alpine Down",
+            "showWhen": {
+              "productCount": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product4Price",
+            "label": "Product 4 price",
+            "type": "text",
+            "default": "$212",
+            "showWhen": {
+              "productCount": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "onCard4Click",
+            "label": "Product 4 link / action",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "productCount": [
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product5Image",
+            "label": "Product 5 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/nature5.avif",
+            "showWhen": {
+              "productCount": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product5Title",
+            "label": "Product 5 title",
+            "type": "text",
+            "default": "Harbor Canvas",
+            "showWhen": {
+              "productCount": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product5Price",
+            "label": "Product 5 price",
+            "type": "text",
+            "default": "$148",
+            "showWhen": {
+              "productCount": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "onCard5Click",
+            "label": "Product 5 link / action",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "productCount": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product6Image",
+            "label": "Product 6 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/texture1.avif",
+            "showWhen": {
+              "productCount": [
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product6Title",
+            "label": "Product 6 title",
+            "type": "text",
+            "default": "Stone Weave",
+            "showWhen": {
+              "productCount": [
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product6Price",
+            "label": "Product 6 price",
+            "type": "text",
+            "default": "$176",
+            "showWhen": {
+              "productCount": [
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "onCard6Click",
+            "label": "Product 6 link / action",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "productCount": [
+                6,
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product7Image",
+            "label": "Product 7 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/texture2.avif",
+            "showWhen": {
+              "productCount": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product7Title",
+            "label": "Product 7 title",
+            "type": "text",
+            "default": "Slate Knit",
+            "showWhen": {
+              "productCount": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product7Price",
+            "label": "Product 7 price",
+            "type": "text",
+            "default": "$132",
+            "showWhen": {
+              "productCount": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "onCard7Click",
+            "label": "Product 7 link / action",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "productCount": [
+                7,
+                8
+              ]
+            }
+          },
+          {
+            "id": "product8Image",
+            "label": "Product 8 image",
+            "type": "media",
+            "default": "https://crazygl.com/samples/texture3.avif",
+            "showWhen": {
+              "productCount": [
+                8
+              ]
+            }
+          },
+          {
+            "id": "product8Title",
+            "label": "Product 8 title",
+            "type": "text",
+            "default": "Amber Hide",
+            "showWhen": {
+              "productCount": [
+                8
+              ]
+            }
+          },
+          {
+            "id": "product8Price",
+            "label": "Product 8 price",
+            "type": "text",
+            "default": "$198",
+            "showWhen": {
+              "productCount": [
+                8
+              ]
+            }
+          },
+          {
+            "id": "onCard8Click",
+            "label": "Product 8 link / action",
+            "type": "text",
+            "default": "",
+            "showWhen": {
+              "productCount": [
+                8
+              ]
+            }
+          },
+          {
+            "id": "showLabels",
+            "label": "Show title & price",
+            "type": "toggle",
+            "default": true,
+            "description": "Overlay each product's title and price along the bottom of the card."
+          }
+        ]
+      },
+      {
+        "label": "Carousel",
+        "fields": [
+          {
+            "id": "curveRadius",
+            "label": "Curve radius",
+            "type": "slider",
+            "default": 3.1,
+            "min": 1.6,
+            "max": 5,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Radius of the carousel ring. Larger = flatter curve, cards spread wider; smaller = tighter wrap."
+          },
+          {
+            "id": "cardSpacing",
+            "label": "Card spacing",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 1.4,
+            "step": 0.02,
+            "description": "Card size relative to the gap between ring slots. 1.0 = nearly touching, lower = airy gaps."
+          },
+          {
+            "id": "cardCornerRadius",
+            "label": "Card corner radius",
+            "type": "slider",
+            "default": 0.06,
+            "min": 0,
+            "max": 0.25,
+            "step": 0.005,
+            "unit": "rel",
+            "description": "Rounded corner radius relative to card height."
+          },
+          {
+            "id": "depthFalloff",
+            "label": "Depth falloff",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How much side cards dim and depth-blur as they rotate away from center. 0 = all equal, 1 = strong focus on center."
+          },
+          {
+            "id": "autoRotateSpeed",
+            "label": "Auto-rotate speed",
+            "type": "slider",
+            "default": 0.07,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "description": "Continuous catalog-browse rotation rate. 0 = static, 0.2 \u2248 one revolution every ~30s, 1.0 \u2248 one revolution every ~6s. Pauses under reduced motion."
+          },
+          {
+            "id": "reflectionStrength",
+            "label": "Floor reflection",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 0.9,
+            "step": 0.02,
+            "description": "Opacity of the soft mirror reflection of the cards on the floor. 0 = none."
+          }
+        ]
+      },
+      {
+        "label": "Interaction",
+        "fields": [
+          {
+            "id": "dragSensitivity",
+            "label": "Drag sensitivity",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.2,
+            "max": 3,
+            "step": 0.05,
+            "description": "How far the ring spins relative to drag distance."
+          },
+          {
+            "id": "momentumDecay",
+            "label": "Momentum decay",
+            "type": "slider",
+            "default": 0.94,
+            "min": 0.85,
+            "max": 0.99,
+            "step": 0.005,
+            "description": "How long the spin glides after release. 0.99 = long coast, 0.85 = quick stop."
+          }
+        ]
+      },
+      {
+        "label": "Style",
+        "fields": [
+          {
+            "id": "accentColor",
+            "label": "Accent",
+            "type": "color",
+            "default": "#e8b06a",
+            "description": "Tints the floor glow, the price text, and the light wash on the center card."
+          },
+          {
+            "id": "bgTop",
+            "label": "Background top",
+            "type": "color",
+            "default": "#1b1d24"
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background bottom",
+            "type": "color",
+            "default": "#0a0b0f"
+          }
+        ]
+      }
+    ]
+  }
+}
