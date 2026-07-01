@@ -1,7 +1,7 @@
 {
 	"name": "@crazygl/hero-collection-carousel",
-	"version": "0.1.0",
-	"description": "Collection Carousel — product cards float in a curved 3D carousel; the center card is large and sharp while side cards shrink, dim and depth-blur. Drag to spin with momentum, click a side card to bring it to center.",
+	"version": "0.1.1",
+	"description": "Collection Carousel — Product cards float in a curved 3D carousel. The center card is large and sharp; cards rotating toward the sides shrink, dim and blur into depth. Auto-rotates slowly, drag to spin with momentum,… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -21,7 +21,7 @@
 		"LICENSE"
 	],
 	"dependencies": {
-		"@crazygl/core": "^0.1.0",
+		"@crazygl/core": "^0.1.1",
 		"three": "^0.184.0"
 	},
 	"peerDependencies": {
@@ -37,5 +37,33 @@
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"carousel",
+		"ecommerce",
+		"product",
+		"collection",
+		"catalog",
+		"shop",
+		"ring",
+		"showcase",
+		"collection-carousel",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-collection-carousel/issues"
 	}
 }
